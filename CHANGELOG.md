@@ -4,9 +4,23 @@ This changelog covers packaged translation previews and public tooling.
 Earlier work is recorded under the first packaged preview and the development
 history below.
 
-The current previews are **PS3 0.1.11-preview** (NPJB00514 / RPCS3) and
-**Vita 0.1.12-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
+The current previews are **PS3 0.1.12-preview** (NPJB00514 / RPCS3) and
+**Vita 0.1.13-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
 availability and playtest feedback. [Join the project Discord](https://discord.gg/DwR2jxj5b)
+
+## PS3 0.1.12-preview / Vita 0.1.13-vita-preview — 2026-11-30
+
+- Removed excess padding from the terrain tag so **Mountain** fits its
+  text buffer without spilling into the next modifier. The alternate
+  base-tile display now uses **HQ**.
+- Translated the **Spirit Commands** headings on the command panel and
+  Unit Stats screen. These sprites use a different atlas from the
+  intermission headings.
+- Shortened the Screen Zoom endpoints to **Out** and **In** to clear the
+  zoom arrows.
+- Rephrased two Zssa persuasion quotes to fit one page each. The quote
+  audit preserves their two rows and checks their width against the
+  smaller persuasion text area.
 
 ## PS3 0.1.11-preview / Vita 0.1.12-vita-preview — 2026-11-23
 

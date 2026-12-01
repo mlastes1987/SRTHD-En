@@ -496,12 +496,12 @@
   },
   "0x12d058": {
     "japanese": "縮小",
-    "english": "Zoom Out",
+    "english": "Out",
     "reason": "PS3 neighboring literal sequence; score 14"
   },
   "0x12d060": {
     "japanese": "拡大",
-    "english": "Zoom In",
+    "english": "In",
     "reason": "PS3 neighboring literal sequence; score 14"
   },
   "0x12d2b0": {

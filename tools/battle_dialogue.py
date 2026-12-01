@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CSV = ROOT / 'work/text/translation.csv'
 WIDTH = 800
 SIZE = 38
+ONE_PAGE_PERSUASION = {2064, 2068}
 
 
 def flatten(text):
@@ -55,7 +56,14 @@ def main():
         if not 0x422410 <= int(row['offset'], 16) < 0x46f350:
             continue
         before = row['english']
-        after = wrap(before, metrics)
+        if int(row['id']) in ONE_PAGE_PERSUASION:
+            after = before.replace('\r\n', '\n')
+            # The lower right bevel leaves less room for persuasion text.
+            assert len(after.splitlines()) == 2, row['id']
+            assert all(measure(line, metrics) + (SIZE if i == 0 else 0) <= 700
+                       for i, line in enumerate(after.splitlines())), row['id']
+        else:
+            after = wrap(before, metrics)
         assert flatten(before) == flatten(after)
         assert all(measure(line, metrics) + (SIZE if i == 0 else 0) <= WIDTH
                    for i, line in enumerate(after.splitlines()))

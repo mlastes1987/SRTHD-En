@@ -9,8 +9,8 @@ and share feedback on [Discord](https://discord.gg/DwR2jxj5b).
 
 | Platform | Current preview | Playtest package |
 |---|---|---|
-| PS3 — NPJB00514 | **0.1.11-preview** | Windows RPCS3 patcher (`SRWT1-HD-English-0.1.11-preview.zip`) |
-| Vita — PCSG00260 | **0.1.12-vita-preview** | rePatch overlay (`SRW-HD-Vita-PCSG00260-English-0.1.12-vita-preview-rePatch.zip`) |
+| PS3 — NPJB00514 | **0.1.12-preview** | Windows RPCS3 patcher (`SRWT1-HD-English-0.1.12-preview.zip`) |
+| Vita — PCSG00260 | **0.1.13-vita-preview** | rePatch overlay (`SRW-HD-Vita-PCSG00260-English-0.1.13-vita-preview-rePatch.zip`) |
 
 The Vita build has automated text, spacing, paging, archive, and packaging
 checks. The current Vita layout and dialogue fixes still need in-game
@@ -31,7 +31,7 @@ battle dialogue, menus, descriptions, and unit information. It also includes:
 - A Windows patcher with file checks, backups, upgrades, and restoration.
 
 The Vita port reuses the translation and artwork, with **6,710 translated string
-occurrences**, including 202 relocated to fit the English text. It adds:
+occurrences**, including 201 relocated to fit the English text. It adds:
 
 - Native ARM spacing hooks matching the PS3's 95 measured ASCII glyphs, including tighter `k` and `s`.
 - Two-page attack/counter dialogue support and native fast-forward timing.
@@ -44,6 +44,14 @@ occurrences**, including 202 relocated to fit the English text. It adds:
 
 Both title screens include a small, inset two-line `pk87` / `eng vNUMBER`
 label. The number is baked from the build version.
+
+### November 30, 2026 playtest update
+
+Both builds give **Mountain** and **HQ** room in the MAP strip and keep the
+**Out** and **In** labels clear of the Screen Zoom arrows. The **Spirit
+Commands** heading is in English on both the command panel and the Unit
+Stats screen. The two reported Zssa persuasion quotes now fit the two
+visible dialogue rows.
 
 ### November 23, 2026 playtest update
 
@@ -116,8 +124,9 @@ Use the **Vita rePatch ZIP** for this platform. It contains a standard
 - **Vita hardware:** follow the [Vita playtest guide](docs/VITA_INSTALL.md) to place the overlay under `ux0:rePatch/PCSG00260` with a working rePatch plugin.
 - **Vita3K:** back up the two original files, then copy the contents of `rePatch/PCSG00260` into the installed `ux0/app/PCSG00260` folder. The guide also covers optional checked installation with Python.
 
-Please check the English roster and spirit headings, the withdrawal
-confirmation, and Vita deployment button spacing. On both platforms,
+Please check Mountain and HQ in the MAP strip, the Screen Zoom labels,
+and Zssa's persuasion dialogue. Also check the English roster and spirit
+headings, the withdrawal confirmation, and Vita deployment button spacing. On both platforms,
 please also check the intermission help bar, the Haro and
 Aiming Corrector preview and confirmation panels, and the **(End)** label
 after clearing a map. On Vita, please also check deployment, Quick Command,

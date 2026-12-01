@@ -54,6 +54,9 @@ That tool verifies supported file hashes, preserves original backups, and
 records the installed build for later upgrades.
 
 WHAT TO TEST
+Check Mountain and HQ on the MAP strip, both Spirit Commands headings,
+the Screen Zoom endpoints, and Zssa's persuasion dialogue.
+
 Check the spacing between deployment button icons and their labels, the
 Unit List, Withdraw Unit, Spirit Commands and Enemy Roster headings, and
 the withdrawal confirmation. Check Giant Bazooka, Photon Engine, Reason

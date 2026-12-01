@@ -77,6 +77,18 @@ def command_labels(font_path):
         yield box, glowing_label(text, size, font, metrics, **colors)
 
 
+def spirit_panel_labels(font_path):
+    """Letter the smaller status heading and the standalone command heading."""
+    font = load_font(font_path)
+    metrics = json.loads(METRICS.read_text())
+    for top, bottom, left, width, height in ((0, 56, 0, 248, 56), (96, 176, 0, 304, 64)):
+        # The command panel samples y=104..168. Clear its old glow beyond that area too.
+        tile = Image.new("RGBA", (width, bottom - top))
+        label = glowing_label("Spirit Commands", (width, height), font, metrics)
+        tile.paste(label, (0, (tile.height - height) // 2))
+        yield (left, top, left + width, bottom), tile
+
+
 def report_and_level(atlas, font_path):
     """Fit the level-up sprite in one native tile and letter the Situation header."""
     if atlas.size != (512, 512):

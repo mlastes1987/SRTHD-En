@@ -176,7 +176,6 @@ class BattlePages(unittest.TestCase):
     @unittest.skipUnless((ROOT / "work/text/battle_dialogue_report.json").exists(), "Maintainer quote report not supplied")
     def test_entire_quote_scan_preserves_text_and_visible_line_count(self):
         report = json.loads((ROOT / 'work/text/battle_dialogue_report.json').read_text(encoding='utf-8'))
-        paged = 0
         for row in report:
             cpu = self.init(row['after'])
             buf = cpu.r[31]+BUFFERS[0]
@@ -184,11 +183,10 @@ class BattlePages(unittest.TestCase):
             offset = cpu.load(buf+104)
             if offset:
                 pages.append(cpu.string(buf+offset))
-                paged += 1
+            self.assertEqual(len(pages),row['pages'],row['id'])
             self.assertTrue(all(len(p.splitlines())<=2 for p in pages), row['id'])
             self.assertEqual(flatten(' '.join(pages)).strip('「」'),
                              flatten(row['after']),row['id'])
-        self.assertEqual(paged,28)
 
 
 class MultiBattlePages(unittest.TestCase):

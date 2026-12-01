@@ -13,7 +13,7 @@ from vita_gxt import encode, decode, encode_region
 from vita_text import build
 from vita_ui import MENU_REGIONS,team_banner
 from title_version import current,texture,load_font,FONT,number
-from status_tabs import command_labels, reletter, report_and_level, roster_label, upgrade_labels
+from status_tabs import command_labels, reletter, report_and_level, roster_label, spirit_panel_labels, upgrade_labels
 from intermission import verify_rows
 from unit_list_banner import UNIT_LIST_BOX, patch as unit_list_banner
 
@@ -84,6 +84,13 @@ def main():
             else:replacements[fid]=encode(raw,im)
         decode(replacements[fid]).save(preview/f'{fid:05}.png')
     if not args.basic:
+        row=next(r for r in archive.files if int(r['FileName'])==127)
+        raw=archive.payload(row)
+        if raw.startswith(b'CRILAYLA'):raw=crilayla_decompress(raw)
+        for box, label in spirit_panel_labels(args.label_font):
+            raw=encode_region(raw,label,box,use_region_palette=True)
+        replacements[127]=raw
+        decode(raw).save(preview/'00127.png')
         row=next(r for r in archive.files if int(r['FileName'])==134)
         raw=archive.payload(row)
         if raw.startswith(b'CRILAYLA'):raw=crilayla_decompress(raw)

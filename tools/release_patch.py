@@ -101,7 +101,7 @@ def main():
     from title_version import archive as stamp_title
     from cpk import Cpk, crilayla_decompress
     from gcm_texture import decode, encode
-    from status_tabs import command_labels, reletter, report_and_level, upgrade_labels
+    from status_tabs import command_labels, reletter, report_and_level, spirit_panel_labels, upgrade_labels
     from unit_list_banner import patch as unit_list_banner
 
     def texture_payload(archive, file_id):
@@ -115,6 +115,10 @@ def main():
     tabs = texture_payload(original_archive, 134)
     notifications = texture_payload(translated_archive, 138)
     menus = texture_payload(translated_archive, 133)
+    spirit = texture_payload(translated_archive, 127)
+    spirit_atlas = decode(spirit)
+    for box, label in spirit_panel_labels(args.label_font):
+        spirit_atlas.paste(label, box)
     menu_atlas = decode(menus)
     for box, label in upgrade_labels(args.label_font):
         menu_atlas.paste(label, box)
@@ -122,6 +126,7 @@ def main():
         menu_atlas.paste(label, box)
     extra = {
         53: unit_list_banner(texture_payload(translated_archive, 53)),
+        127: encode(spirit, spirit_atlas),
         133: encode(menus, menu_atlas),
         134: encode(tabs, reletter(decode(tabs), args.label_font)),
         138: encode(notifications, report_and_level(decode(notifications), args.label_font)),
