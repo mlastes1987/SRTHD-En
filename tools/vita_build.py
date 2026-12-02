@@ -16,6 +16,7 @@ from title_version import current,texture,load_font,FONT,number
 from status_tabs import command_labels, reletter, report_and_level, roster_label, spirit_panel_labels, upgrade_labels
 from intermission import verify_rows
 from unit_list_banner import UNIT_LIST_BOX, patch as unit_list_banner
+from spirit_indicators import vita_overrides
 
 
 def sha(data):return hashlib.sha256(data).hexdigest()
@@ -39,6 +40,8 @@ def main():
     args.work.mkdir(parents=True,exist_ok=True)
     original=args.self_path.read_bytes()
     overrides={} if args.basic else json.loads(Path('tools/vita_text_overrides.json').read_text(encoding='utf8'))
+    if not args.basic:
+        overrides.update(vita_overrides())
     data,report=build(original,args.csv,relocate=not args.basic,overrides=overrides)
     if not args.basic:
         from vita_runtime import patch

@@ -10,6 +10,7 @@ from map_strip import vita_changes
 from vita_self import repack
 from vita_text import segments
 from vita_ui import playtest_layout_changes
+from spirit_indicators import GLYPH_WIDTH, GLYPH_HEIGHT, PITCH, VITA_CALLS, VITA_DRAW
 
 CAVE=0x81149900
 FONT_METRICS=Path(__file__).with_name('vita_font_metrics.json')
@@ -22,7 +23,8 @@ HOOKS.update({0x81072854:'faction_ally_big',0x810728ce:'faction_enemy_small',
 HOOKS[0x81017434] = 'split_quote_rows'
 CALL_HOOKS = {0x8101748a:'copy_quote_row', 0x810174a2:'copy_quote_row',
               0x8100f93e:'draw_deploy_choices', 0x8100feda:'draw_deploy_choices',
-              0x8100fe5c:'draw_deploy_start'}
+              0x8100fe5c:'draw_deploy_start',
+              **dict.fromkeys(VITA_CALLS, 'draw_spirit_row')}
 
 
 def symbols(elf):
@@ -70,6 +72,7 @@ def assemble(work):
     clang,linker,objcopy=toolchain()
     obj=work/'runtime.o';elf=work/'runtime.elf';binary=work/'runtime.bin'
     assembly=Path(__file__).with_suffix('.s').read_text(encoding='utf8')
+    assembly += f'\n.balign 4\nspirit_settings:\n    .float {GLYPH_WIDTH}, {GLYPH_HEIGHT}, {PITCH}\n'
     for name in ('font_metrics.bin','faction_positions.bin'):
         assembly=assembly.replace('work/vita/'+name,(work/name).resolve().as_posix())
     generated=work/'runtime.generated.s'
@@ -82,6 +85,7 @@ def assemble(work):
              'return_page_render':0x81077102,
              'return_quote_rows':0x81017464,
              'draw_raw_left':0x81009d18,
+             'draw_native_text':VITA_DRAW,
              **{'return_'+name:pc+4 for pc,name in HOOKS.items() if name.startswith('faction_')}}
     subprocess.run([str(linker),'-Ttext='+hex(CAVE),'--entry='+hex(CAVE),
                     *[f'--defsym={k}={v:#x}' for k,v in returns.items()],
@@ -104,6 +108,8 @@ def patch(source,original,work=Path('work/vita')):
     for pc,name in (HOOKS | CALL_HOOKS).items():
         pos=pc-seg['va'];oldpos=old['off']+pos
         if payload[pos:pos+4]!=original[oldpos:oldpos+4]:raise ValueError(f'Hook changed: {pc:#x}')
+        if pc in VITA_CALLS and payload[pos:pos+4] != branch(pc, VITA_DRAW, link=True):
+            raise ValueError(f'Unexpected Vita spirit draw call at {pc:#x}')
         payload[pos:pos+4]=branch(pc,labels[name],link=pc in CALL_HOOKS)
     # Always use native width measurement in the centered text wrapper.
     pos=0x81009d3a-seg['va']

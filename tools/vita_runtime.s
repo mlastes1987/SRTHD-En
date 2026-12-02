@@ -55,6 +55,10 @@ measure_plain:
 
 measure_worker:
     push {r4,lr}
+    ldr r4,[r11,#0x1c]
+    ldr.w r0,spirit_settings+8
+    cmp r4,r0
+    beq 3f
     movw r0, #0x8140
     cmp.w r2, #0x8200
     blt 1f
@@ -65,6 +69,8 @@ measure_worker:
     bl pixel_advance
     vmov.f32 s3,s4
 2:  pop {r4,pc}
+3:  vmov s3,r4
+    pop {r4,pc}
 
 draw_bearing:
     vmov.f32 s0,s18
@@ -82,6 +88,10 @@ draw_bearing:
 
 draw_advance:
     save
+    ldr r4,[r5,#0x1c]
+    ldr.w r0,spirit_settings+8
+    cmp r4,r0
+    beq 3f
     mov r0,r8
     bl glyph_metric
     cbz r1, 1f
@@ -92,6 +102,9 @@ draw_advance:
 1:  vadd.f32 s18,s18,s21
 2:  restore
     b.w return_draw_advance
+3:  vmov s4,r4
+    vadd.f32 s18,s18,s4
+    b 2b
 
 glyph_metric:
     movs r1,#0
@@ -311,6 +324,13 @@ draw_deploy_start:
     movt r3,#0x436c // 236, clear of the visible Start icon
     vmov s0,r3
     b.w draw_raw_left
+
+// Keep both color passes on the same grid, including placeholder spaces.
+draw_spirit_row:
+    vldr s3,spirit_settings
+    vldr s4,spirit_settings+4
+    vldr s5,spirit_settings+8
+    b.w draw_native_text
 
 .balign 4
 faction_positions:

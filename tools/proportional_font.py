@@ -10,12 +10,16 @@ import struct
 
 from PIL import Image, ImageChops, ImageDraw
 from srwtext import load_segments
+from spirit_indicators import (GLYPH_WIDTH, GLYPH_HEIGHT, PITCH, PITCH_BITS,
+                               PS3_CALLS, PS3_DRAW, patch_ps3_labels)
 
 ROOT = Path(__file__).resolve().parents[1]
 from project_paths import ORIGINAL
 BASE = ORIGINAL / "USRDIR/EBOOT.elf"
 CAVE = 0x4BDA00
+PAGE_CAVE = 0x4BDD00
 TABLE = 0x4BE000
+SPIRIT_CAVE = TABLE - 0x40
 DELTA = 0x10000
 ADVANCE_ADJUST_PX = {"k": -1.0, "s": -1.0}
 
@@ -136,6 +140,23 @@ def emit_lookup(c, fallback, encoded=False):
     c.branch(fallback, "eq")
 
 
+def emit_spirit_pitch(c, state, target):
+    c.d(32, 0, state, 0x1C)  # Native horizontal advance.
+    c.d(27, 0, 0, PITCH_BITS >> 16)
+    c.emit((10 << 26) | (7 << 23) | (PITCH_BITS & 0xFFFF))  # cmplwi cr7,r0
+    c.branch(target, "eq")
+
+
+def spirit_draw():
+    c = Code(SPIRIT_CAVE + DELTA)
+    constants = c.pc + 5 * 4
+    c.d(15, 11, 0, (constants + 0x8000) >> 16)
+    for index, reg in enumerate((4, 5, 6)):
+        c.d(48, reg, 11, constants + index * 4)
+    c.branch(PS3_DRAW)
+    return c.finish() + struct.pack(">3f", GLYPH_WIDTH, GLYPH_HEIGHT, PITCH)
+
+
 def patch(image):
     d = bytearray(image.read_bytes())
     source = BASE.read_bytes()
@@ -146,6 +167,7 @@ def patch(image):
     for site, default in [(0x13CB4, 11), (0x13CE0, 12), (0x13D6C, 13)]:
         patches[site] = code.pc
         tag = "measure_%x" % site
+        emit_spirit_pitch(code, 7, tag + "_spirit")
         emit_lookup(code, tag)
         code.d(48, 9, 10, 0)
         code.d(48, 10, 7, 0x38 if default != 13 else 0x14)
@@ -156,6 +178,10 @@ def patch(image):
         code.branch(site+4)
         code.label(tag)
         code.fp("add", 0, 0, default)
+        code.branch(site+4)
+        code.label(tag + "_spirit")
+        code.d(48, 9, 7, 0x1C)
+        code.fp("add", 0, 0, 9)
         code.branch(site+4)
 
     # Remove the left bearing from the quad's X position, without changing UVs.
@@ -176,6 +202,7 @@ def patch(image):
     code.branch(0x14D74)
 
     patches[0x14DF8] = code.pc
+    emit_spirit_pitch(code, 31, "advance_spirit")
     emit_lookup(code, "advance_default", encoded=True)
     code.d(48, 9, 10, 0)
     code.d(48, 10, 1, 0x9C)
@@ -194,6 +221,9 @@ def patch(image):
     code.branch(0x14DFC)
     code.label("advance_default")
     code.d(48, 13, 1, 0x94)
+    code.branch(0x14DFC)
+    code.label("advance_spirit")
+    code.d(48, 13, 31, 0x1C)
     code.branch(0x14DFC)
 
     # Replace the centered draw wrapper's character-count shortcut with the
@@ -256,19 +286,29 @@ def patch(image):
         code.words[insn_index+1] = word(48, 1, 10, address & 65535)
 
     blob = code.finish() + b"".join(struct.pack(">f", x) for _, x in constants)
-    assert CAVE + len(blob) <= TABLE
+    spirit_blob = spirit_draw()
+    assert CAVE + len(blob) <= PAGE_CAVE
+    assert SPIRIT_CAVE + len(spirit_blob) <= TABLE
     end = TABLE + 512 * 16
     assert not any(source[CAVE:end]), "code cave is not empty"
     if any(d[CAVE:end]):
         raise ValueError("font patch already applied or cave occupied; rebuild first")
+    patch_ps3_labels(d)
+    for va in PS3_CALLS:
+        native = Code(va)
+        native.branch(PS3_DRAW, link=True)
+        if source[va-DELTA:va-DELTA+4] != native.finish():
+            raise ValueError(f"Unexpected PS3 spirit draw call at {va:#x}")
+        patches[va] = SPIRIT_CAVE + DELTA
     for va, target in patches.items():
         off = va - DELTA
         if d[off:off+4] != source[off:off+4]:
             raise ValueError("unexpected original instruction at %#x" % va)
         branch = Code(va)
-        branch.branch(target)
+        branch.branch(target, link=va in PS3_CALLS)
         d[off:off+4] = branch.finish()
     d[CAVE:CAVE+len(blob)] = blob
+    d[SPIRIT_CAVE:SPIRIT_CAVE+len(spirit_blob)] = spirit_blob
     for metric in metrics.values():
         pos = TABLE + (metric["sjis"] - 0x8100) * 16
         struct.pack_into(">fff", d, pos, metric["advance"], metric["left"], metric["adjust_px"])

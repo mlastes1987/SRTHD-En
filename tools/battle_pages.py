@@ -10,9 +10,9 @@ retaining its normal render path. No new text control codes or global memory.
 from pathlib import Path
 import json
 import struct
-from proportional_font import Code, BASE, ROOT
+from proportional_font import Code, BASE, ROOT, PAGE_CAVE, SPIRIT_CAVE
 
-CAVE = 0x4BDD00
+CAVE = PAGE_CAVE
 DELTA = 0x10000
 BUFFERS = (0x3E8, 0x461)
 MULTI_BUFFERS = (0x154, 0x1CD, 0x246, 0x2BF)
@@ -169,7 +169,7 @@ def assemble():
     c.label('find_end')
     c.emit(0x4E800020)
     blob = c.finish()
-    assert CAVE + len(blob) <= 0x4BE000
+    assert CAVE + len(blob) <= SPIRIT_CAVE
     return blob, hooks
 
 

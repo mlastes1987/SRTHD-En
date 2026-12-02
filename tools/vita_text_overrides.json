@@ -1,49 +1,4 @@
 {
-  "0x12258c": {
-    "japanese": "覚",
-    "english": "覚",
-    "reason": "Preserve the original one-character combat indicator in its shared display slot."
-  },
-  "0x122590": {
-    "japanese": "手",
-    "english": "手",
-    "reason": "Preserve the original one-character combat indicator in its shared display slot."
-  },
-  "0x122594": {
-    "japanese": "共",
-    "english": "共",
-    "reason": "Preserve the original one-character combat indicator in its shared display slot."
-  },
-  "0x122598": {
-    "japanese": "乱",
-    "english": "乱",
-    "reason": "Preserve the original one-character combat indicator in its shared display slot."
-  },
-  "0x12259c": {
-    "japanese": "熱",
-    "english": "熱",
-    "reason": "Preserve the original one-character combat indicator in its shared display slot."
-  },
-  "0x1225a0": {
-    "japanese": "閃",
-    "english": "閃",
-    "reason": "Preserve the original one-character combat indicator in its shared display slot."
-  },
-  "0x1225a4": {
-    "japanese": "鉄",
-    "english": "鉄",
-    "reason": "Preserve the original one-character combat indicator in its shared display slot."
-  },
-  "0x1225a8": {
-    "japanese": "集",
-    "english": "集",
-    "reason": "Preserve the original one-character combat indicator in its shared display slot."
-  },
-  "0x1225ac": {
-    "japanese": "必",
-    "english": "必",
-    "reason": "Preserve the original one-character combat indicator in its shared display slot."
-  },
   "0x122788": {
     "japanese": "精神コマンド",
     "english": "Spirits",
@@ -546,12 +501,12 @@
   },
   "0x12d7e0": {
     "japanese": "海",
-    "english": "S",
+    "english": "W",
     "reason": "PS3 neighboring literal sequence; score 14"
   },
   "0x12d7e4": {
     "japanese": "宇",
-    "english": "U",
+    "english": "S",
     "reason": "PS3 neighboring literal sequence; score 14"
   },
   "0x12d810": {
@@ -571,12 +526,12 @@
   },
   "0x12d820": {
     "japanese": "海",
-    "english": "S",
+    "english": "W",
     "reason": "PS3 neighboring literal sequence; score 14"
   },
   "0x12d824": {
     "japanese": "宇",
-    "english": "U",
+    "english": "S",
     "reason": "PS3 neighboring literal sequence; score 14"
   },
   "0x12d8a0": {
@@ -601,23 +556,8 @@
   },
   "0x1224dc": {
     "japanese": "宇",
-    "english": "U",
+    "english": "S",
     "reason": "Reviewed UI/terrain label or diagnostic message context"
-  },
-  "0x122580": {
-    "japanese": "突",
-    "english": "突",
-    "reason": "Preserve the original one-character combat indicator in its shared display slot."
-  },
-  "0x122588": {
-    "japanese": "狙",
-    "english": "狙",
-    "reason": "Preserve the original one-character combat indicator in its shared display slot."
-  },
-  "0x1225b0": {
-    "japanese": "加",
-    "english": "加",
-    "reason": "Preserve the original one-character combat indicator in its shared display slot."
   },
   "0x12322c": {
     "japanese": "失敗",
@@ -987,5 +927,10 @@
     "japanese": "精神検索",
     "english": "Search",
     "reason": "Quick Command option label"
+  },
+  "0x1224d8": {
+    "japanese": "水",
+    "english": "W",
+    "reason": "Water in the compact terrain legend."
   }
 }

@@ -18,6 +18,9 @@ import os
 import struct
 import sys
 from srwtext import load_segments, trusted_refs
+from proportional_font import Code, SPIRIT_CAVE, spirit_draw
+from spirit_indicators import PS3_CALLS, PS3_LABELS
+
 from project_paths import ORIGINAL
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -64,9 +67,28 @@ def main(argv):
                 rows.append(r)
 
     inplace = moved = bad = 0
+    spirit_code = spirit_draw()
+    spirit_region = d[SPIRIT_CAVE:SPIRIT_CAVE + len(spirit_code)]
+    spirit_labels = {}
+    if any(spirit_region):
+        if spirit_region != spirit_code:
+            bad += 1
+            print("!! Invalid spirit status draw wrapper")
+        for va in PS3_CALLS:
+            branch = Code(va)
+            branch.branch(SPIRIT_CAVE + VADDR_DELTA, link=True)
+            off = va - VADDR_DELTA
+            if d[off:off + 4] != branch.finish():
+                bad += 1
+                print("!! Invalid spirit status draw call at %#x" % va)
+        for off, (_, english) in PS3_LABELS.items():
+            spirit_labels[off] = english
+            if read_cstr(d, off) != english.encode("ascii"):
+                bad += 1
+                print("!! Invalid spirit status literal at %#x" % off)
     for r in rows:
         e = ents[int(r["id"])]
-        want = r["english"]
+        want = spirit_labels.get(e["off"], r["english"])
         try:
             raw = want.encode(e["enc"]) + b"\x00"
         except UnicodeEncodeError:

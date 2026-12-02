@@ -4,9 +4,26 @@ This changelog covers packaged translation previews and public tooling.
 Earlier work is recorded under the first packaged preview and the development
 history below.
 
-The current previews are **PS3 0.1.12-preview** (NPJB00514 / RPCS3) and
-**Vita 0.1.13-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
+The current previews are **PS3 0.1.13-preview** (NPJB00514 / RPCS3) and
+**Vita 0.1.14-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
 availability and playtest feedback. [Join the project Discord](https://discord.gg/DwR2jxj5b)
+
+## PS3 0.1.13-preview / Vita 0.1.14-vita-preview — 2026-12-02
+
+- Translated all 12 persistent spirit indicators in display order.
+  **Va** (Valor), **Fl** (Flash), **Ir** (Iron), **Fo** (Focus), **Su** (Sure),
+  **Ac** (Accel), **Ru** (Rush), **Sn** (Snipe), **Wa** (Wake), **Me** (Mercy),
+  **Re** (Reason), and **Ja** (Jam).
+- Gave the dim and highlighted layers the same fixed spacing in Unit Stats
+  and the battle forecast, preserving the game's effect flags. Other text
+  continues to use proportional spacing.
+- Shortened weapon categories to **Melee**, **Beam**, **Shell**, **Ranged**,
+  and **Special**. Corrected both appearances of **Alpa** in Alpha Azieru's
+  battle dialogue and changed the water and space terrain indicators to
+  **W** and **S**.
+- Checked the PS3 executable's updated literals and call sites and tested
+  the Vita indicator wrapper and advance routines in Unicorn. The updated
+  screens still need an in-game visual pass.
 
 ## PS3 0.1.12-preview / Vita 0.1.13-vita-preview — 2026-11-30
 

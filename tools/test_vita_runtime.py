@@ -12,6 +12,7 @@ try:
 except ImportError:
     HAS_UNICORN=False
 from vita_runtime import assemble,CAVE,HOOKS,FONT_METRICS,toolchain
+from spirit_indicators import LABELS, PITCH, VITA_DRAW
 
 
 def bits(v):return struct.unpack('<I',struct.pack('<f',v))[0]
@@ -34,6 +35,7 @@ class RuntimeTests(unittest.TestCase):
         u.mem_write(CAVE,self.blob)
         u.reg_write(UC_ARM_REG_C1_C0_2,0xf00000)
         u.reg_write(UC_ARM_REG_FPEXC,0x40000000)
+        u.reg_write(UC_ARM_REG_R5,0x70001000)
         return u
 
     def execute(self,u,label,end):
@@ -74,6 +76,35 @@ class RuntimeTests(unittest.TestCase):
         u.reg_write(UC_ARM_REG_S18,bits(100));u.reg_write(UC_ARM_REG_S21,bits(35))
         self.execute(u,'draw_advance',0x81009568)
         self.assertEqual(floating(u.reg_read(UC_ARM_REG_S18)),135)
+
+    def test_spirit_color_layers_advance_on_the_same_grid(self):
+        u=self.machine()
+        u.reg_write(UC_ARM_REG_R11,0x70001000)
+        u.mem_write(0x7000101c,struct.pack('<f',PITCH))
+        for ch in sorted(set(''.join(label for _, label in LABELS))):
+            metric=self.metrics[ch]
+            u.reg_write(UC_ARM_REG_R2,metric['sjis'])
+            u.reg_write(UC_ARM_REG_R8,metric['glyph'])
+            u.reg_write(UC_ARM_REG_S18,bits(100))
+            for label,end in [('measure_class',0x81009cd0),
+                              ('measure_default',0x81009cd6),
+                              ('measure_plain',0x81009ce8)]:
+                self.execute(u,label,end)
+                self.assertEqual(floating(u.reg_read(UC_ARM_REG_S3)),PITCH,ch)
+            self.execute(u,'draw_advance',0x81009568)
+            self.assertEqual(floating(u.reg_read(UC_ARM_REG_S18)),100+PITCH,ch)
+
+    def test_spirit_wrapper_sets_width_height_and_pitch(self):
+        from spirit_indicators import GLYPH_WIDTH, GLYPH_HEIGHT
+
+        u=self.machine()
+        u.reg_write(UC_ARM_REG_LR,0x81001001)
+        u.emu_start(self.labels['draw_spirit_row']|1,VITA_DRAW,count=10)
+        for register,value in [(UC_ARM_REG_S3,GLYPH_WIDTH),
+                               (UC_ARM_REG_S4,GLYPH_HEIGHT),
+                               (UC_ARM_REG_S5,PITCH)]:
+            self.assertEqual(floating(u.reg_read(register)),value)
+        self.assertEqual(u.reg_read(UC_ARM_REG_LR),0x81001001)
 
     def call_worker(self,u,name):
         end=0x81001000

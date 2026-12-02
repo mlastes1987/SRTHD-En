@@ -3,9 +3,18 @@
 The initial Vita test build reuses the PS3 project's translation and approved
 English artwork. This is an early development build, not a complete Vita release.
 
+## Playtest update — December 2, 2026
+
+The 0.1.14 Vita preview contains 6,711 English string occurrences. Of those,
+6,511 fit in place and 200 were relocated. The verifier checks 26 runtime
+hooks, including eight calls that draw the two layers of the persistent
+spirit indicators in Unit Stats and the battle forecast. The native effect
+flags still determine which codes light up. Unicorn checks the fixed
+advance used for the codes and placeholder spaces.
+
 ## Spacing and paging build — November 4, 2026
 
-The latest test build contains **6,710 English string occurrences**: 6,494 fit
+That test build contained **6,710 English string occurrences**. Of those, 6,494 fit
 in place and 216 use added space after the original BSS. All 137 ambiguous
 matches from the initial build are resolved. Another 37 source literals are
 translated, including Vita save-data dialogs and fixed terrain-name records.
