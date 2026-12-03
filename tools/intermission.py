@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 HELP_ROWS = set(range(5136, 5144))
+UNACQUIRED_ITEM_ROW = 5239
 EFFECT_ROWS = {
     5148, 5150, 5151, 5153, 5155, 5157, 5159, 5161, 5163, 5165, 5167,
     5169, 5171, 5173, 5175, 5177, 5179, 5181, 5183, 5185, 5187, 5189,
@@ -17,7 +18,7 @@ def verify_rows(csv_path):
     metrics = json.loads(Path(__file__).with_name("vita_font_metrics.json").read_text())
     with Path(csv_path).open(encoding="utf-8-sig", newline="") as stream:
         rows = {int(row["id"]): row["english"] for row in csv.DictReader(stream)}
-    for key in sorted(HELP_ROWS | EFFECT_ROWS):
+    for key in sorted(HELP_ROWS | EFFECT_ROWS | {UNACQUIRED_ITEM_ROW}):
         text = rows[key]
         # Haro's first confirmation row has more room than the item preview.
         limit = 1080 if key in HELP_ROWS else 520 if key == 5195 else 456

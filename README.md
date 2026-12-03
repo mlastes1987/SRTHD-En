@@ -9,8 +9,8 @@ and share feedback on [Discord](https://discord.gg/DwR2jxj5b).
 
 | Platform | Current preview | Playtest package |
 |---|---|---|
-| PS3 — NPJB00514 | **0.1.14-preview** | Windows RPCS3 patcher (`SRWT1-HD-English-0.1.14-preview.zip`) |
-| Vita — PCSG00260 | **0.1.15-vita-preview** | rePatch overlay (`SRW-HD-Vita-PCSG00260-English-0.1.15-vita-preview-rePatch.zip`) |
+| PS3 — NPJB00514 | **0.1.15-preview** | Windows RPCS3 patcher (`SRWT1-HD-English-0.1.15-preview.zip`) |
+| Vita — PCSG00260 | **0.1.16-vita-preview** | rePatch overlay (`SRW-HD-Vita-PCSG00260-English-0.1.16-vita-preview-rePatch.zip`) |
 
 The Vita build has automated text, spacing, paging, archive, and packaging
 checks. The current Vita layout and dialogue fixes still need in-game
@@ -44,6 +44,12 @@ occurrences**, including 197 relocated to fit the English text. It adds:
 
 Both title screens include a small, inset two-line `pk87` / `eng vNUMBER`
 label. The number is baked from the build version.
+
+### December 3, 2026 playtest update
+
+Unacquired entries in **Upgrade Item** use three dashes that fit inside
+the list. Nu Gundam's battle line now reads **“This Nu Gundam isn't just
+for show!”**
 
 ### December 2, 2026 playtest update
 

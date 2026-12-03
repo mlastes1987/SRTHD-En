@@ -4,9 +4,16 @@ This changelog covers packaged translation previews and public tooling.
 Earlier work is recorded under the first packaged preview and the development
 history below.
 
-The current previews are **PS3 0.1.14-preview** (NPJB00514 / RPCS3) and
-**Vita 0.1.15-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
+The current previews are **PS3 0.1.15-preview** (NPJB00514 / RPCS3) and
+**Vita 0.1.16-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
 availability and playtest feedback. [Join the project Discord](https://discord.gg/DwR2jxj5b)
+
+## PS3 0.1.15-preview / Vita 0.1.16-vita-preview — 2026-12-03
+
+- Shortened the unacquired Upgrade Item row from 20 dashes to three.
+  Acquired items still display their name and quantity, including zero.
+  Both build tools now check the placeholder's width.
+- Restored the battle line **“This Nu Gundam isn't just for show!”**
 
 ## PS3 0.1.14-preview / Vita 0.1.15-vita-preview — 2026-12-02
 
