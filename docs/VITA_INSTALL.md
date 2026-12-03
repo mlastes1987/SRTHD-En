@@ -1,17 +1,17 @@
 # Vita playtest installation — PCSG00260
 
-Current Vita package: **0.1.6-vita-preview** for the Japanese **PCSG00260 v1.00**
+Current Vita package: **0.1.17-vita-preview** for the Japanese **PCSG00260 v1.00**
 game. Builds and feedback are coordinated through
 [Discord](https://discord.gg/DwR2jxj5b).
 
 The filename is:
 
 ```text
-SRW-HD-Vita-PCSG00260-English-0.1.6-vita-preview-rePatch.zip
+SRW-HD-Vita-PCSG00260-English-0.1.17-vita-preview-rePatch.zip
 ```
 
 This is a Vita replacement-file ZIP. The PS3 preview uses a separate Windows
-patcher package named `SRWT1-HD-English-0.1.5-preview.zip`.
+patcher package named `SRWT1-HD-English-0.1.16-preview.zip`.
 
 ## Package contents
 
@@ -84,6 +84,7 @@ Automated checks cover the translated text, pointers, native buffer limits,
 ARM instruction behavior, archive contents, package hashes, installation, and
 restoration. The latest spacing/paging changes still need in-game confirmation.
 
+- Revised narration, mission cards, attack dialogue, and persuasion dialogue.
 - Long attack and counterattack quotes, including both pages and closing quotes.
 - Multi-unit attacks, fast-forward, page timing, and transitions back to the map.
 - Title selections, Objectives, Level Up!, team/hero banners, and Allies/Enemies.

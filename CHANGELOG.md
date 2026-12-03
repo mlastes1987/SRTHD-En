@@ -4,9 +4,23 @@ This changelog covers packaged translation previews and public tooling.
 Earlier work is recorded under the first packaged preview and the development
 history below.
 
-The current previews are **PS3 0.1.15-preview** (NPJB00514 / RPCS3) and
-**Vita 0.1.16-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
+The current previews are **PS3 0.1.16-preview** (NPJB00514 / RPCS3) and
+**Vita 0.1.17-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
 availability and playtest feedback. [Join the project Discord](https://discord.gg/DwR2jxj5b)
+
+## PS3 0.1.16-preview / Vita 0.1.17-vita-preview — 2026-12-03
+
+- Completed a first editing pass on the story, revising 235 rows across the
+  opening narration, mission briefings and previews, and both endings.
+- Revised 1,801 battle and persuasion lines for more natural English.
+  This includes Mazinger and Getter units and the Gundam unit blocks from
+  Z Gundam through Nu Gundam. Unit dialogue review continues.
+- Checked every revised line against its screen and buffer limits. The
+  edited battle and persuasion lines each fit a single two-row page.
+  The full quote audit found 13 entries that still use two pages.
+- Verified all 6,898 PS3 translation rows and 6,711 Vita string occurrences.
+  Both packages passed their headless checks. The revised scenes are ready
+  for in-game playtesting.
 
 ## PS3 0.1.15-preview / Vita 0.1.16-vita-preview — 2026-12-03
 
