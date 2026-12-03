@@ -4,9 +4,19 @@ This changelog covers packaged translation previews and public tooling.
 Earlier work is recorded under the first packaged preview and the development
 history below.
 
-The current previews are **PS3 0.1.13-preview** (NPJB00514 / RPCS3) and
-**Vita 0.1.14-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
+The current previews are **PS3 0.1.14-preview** (NPJB00514 / RPCS3) and
+**Vita 0.1.15-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
 availability and playtest feedback. [Join the project Discord](https://discord.gg/DwR2jxj5b)
+
+## PS3 0.1.14-preview / Vita 0.1.15-vita-preview — 2026-12-02
+
+- Changed the enemy reinforcement notice to one line so it fits the
+  centered map popup.
+- Fit four Hyaku Shiki persuasion quotes into two rows. The quote audit
+  checks the shorter width budget for those lines and the two earlier
+  Zssa fixes.
+- Standardized **Battle Beast** and **Mechasaur** across the shared battle
+  dialogue.
 
 ## PS3 0.1.13-preview / Vita 0.1.14-vita-preview — 2026-12-02
 

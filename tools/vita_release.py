@@ -54,6 +54,10 @@ That tool verifies supported file hashes, preserves original backups, and
 records the installed build for later upgrades.
 
 WHAT TO TEST
+Check that the enemy reinforcement notice stays inside the map popup and that
+Hyaku Shiki's success and failure persuasion lines finish on the visible page.
+Look for Battle Beast and Mechasaur in battle dialogue.
+
 Check Mountain and HQ on the MAP strip, both Spirit Commands headings,
 the Screen Zoom endpoints, and Zssa's persuasion dialogue.
 

@@ -16,6 +16,11 @@ preserves all words. 4,607 rows were rewrapped; 28 still need two pages.
 `work/text/battle_dialogue_report.json` records every before/after layout.
 `tools/reflow.py` now uses this wrapper for the quote range as well.
 
+The December 2 audit also checks that the four revised Hyaku Shiki
+persuasion quotes and the two revised Zssa quotes fit a single page of
+two rows at 700px per row. The enemy reinforcement notice uses one row
+within the centered map popup. These checks use the same 38px glyph metrics.
+
 `tools/battle_pages.py` patches the normal attack/counterattack battle state
 machine. After the native copies into battle+0x3e8 and +0x461 (121-byte
 buffers), it replaces the second newline with NUL and records the next-page

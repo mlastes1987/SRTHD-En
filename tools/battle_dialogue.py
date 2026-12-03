@@ -16,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CSV = ROOT / 'work/text/translation.csv'
 WIDTH = 800
 SIZE = 38
-ONE_PAGE_PERSUASION = {2064, 2068}
+ONE_PAGE_PERSUASION = {1018, 1025, 1033, 1042, 2064, 2068}
+REINFORCEMENT_NOTICE = 5104
 
 
 def flatten(text):
@@ -53,10 +54,15 @@ def main():
         rows = list(csv.DictReader(f))
     report = []
     for row in rows:
+        key = int(row['id'])
+        before = row['english']
+        if key == REINFORCEMENT_NOTICE:
+            # The centered map notice uses one native row.
+            assert before.strip() and before.splitlines() == [before], key
+            assert measure(before, metrics) <= 700, key
         if not 0x422410 <= int(row['offset'], 16) < 0x46f350:
             continue
-        before = row['english']
-        if int(row['id']) in ONE_PAGE_PERSUASION:
+        if key in ONE_PAGE_PERSUASION:
             after = before.replace('\r\n', '\n')
             # The lower right bevel leaves less room for persuasion text.
             assert len(after.splitlines()) == 2, row['id']

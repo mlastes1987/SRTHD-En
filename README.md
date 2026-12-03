@@ -9,8 +9,8 @@ and share feedback on [Discord](https://discord.gg/DwR2jxj5b).
 
 | Platform | Current preview | Playtest package |
 |---|---|---|
-| PS3 — NPJB00514 | **0.1.13-preview** | Windows RPCS3 patcher (`SRWT1-HD-English-0.1.13-preview.zip`) |
-| Vita — PCSG00260 | **0.1.14-vita-preview** | rePatch overlay (`SRW-HD-Vita-PCSG00260-English-0.1.14-vita-preview-rePatch.zip`) |
+| PS3 — NPJB00514 | **0.1.14-preview** | Windows RPCS3 patcher (`SRWT1-HD-English-0.1.14-preview.zip`) |
+| Vita — PCSG00260 | **0.1.15-vita-preview** | rePatch overlay (`SRW-HD-Vita-PCSG00260-English-0.1.15-vita-preview-rePatch.zip`) |
 
 The Vita build has automated text, spacing, paging, archive, and packaging
 checks. The current Vita layout and dialogue fixes still need in-game
@@ -31,7 +31,7 @@ battle dialogue, menus, descriptions, and unit information. It also includes:
 - A Windows patcher with file checks, backups, upgrades, and restoration.
 
 The Vita port reuses the translation and artwork, with **6,711 translated string
-occurrences**, including 200 relocated to fit the English text. It adds:
+occurrences**, including 197 relocated to fit the English text. It adds:
 
 - Native ARM spacing hooks matching the PS3's 95 measured ASCII glyphs, including tighter `k` and `s`.
 - Two-page attack/counter dialogue support and native fast-forward timing.
@@ -46,6 +46,10 @@ Both title screens include a small, inset two-line `pk87` / `eng vNUMBER`
 label. The number is baked from the build version.
 
 ### December 2, 2026 playtest update
+
+The enemy reinforcement notice uses one line in the map popup. Four
+Hyaku Shiki persuasion quotes now fit the two visible dialogue rows,
+and battle dialogue uses **Battle Beast** and **Mechasaur**.
 
 Unit Stats and the battle forecast display two-letter English codes for
 persistent spirit effects. The codes stay in fixed slots as effects light
@@ -132,8 +136,9 @@ Use the **Vita rePatch ZIP** for this platform. It contains a standard
 - **Vita hardware:** follow the [Vita playtest guide](docs/VITA_INSTALL.md) to place the overlay under `ux0:rePatch/PCSG00260` with a working rePatch plugin.
 - **Vita3K:** back up the two original files, then copy the contents of `rePatch/PCSG00260` into the installed `ux0/app/PCSG00260` folder. The guide also covers optional checked installation with Python.
 
-Please activate Focus, Flash, or another persistent spirit and check that its
-code lights up without moving the other indicators in Unit Stats or the
+Please check the enemy reinforcement notice and Hyaku Shiki's persuasion
+success and failure dialogue. Activate Focus, Flash, or another persistent
+spirit and check that its code lights up without moving the other indicators in Unit Stats or the
 battle forecast. Check the short weapon categories, the terrain legend,
 and Alpha Azieru's battle lines. Check Mountain and HQ in the MAP strip,
 the Screen Zoom labels, and Zssa's persuasion dialogue. Also check the English roster and spirit
