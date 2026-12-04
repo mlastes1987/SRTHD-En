@@ -68,6 +68,7 @@ def command_labels(font_path):
         ((0, 256, 512, 320), "Spirit Commands", None),
         ((0, 320, 512, 384), "Free Spirit Commands", None),
         ((280, 384, 512, 448), "Enemy Roster", (251, 132, 132, 255)),
+        ((0, 512, 512, 576), "Select Weapon", None),
         ((0, 704, 336, 768), "Withdraw Unit", None),
         (UNIT_LIST_BOX, "Unit List", None),
     )

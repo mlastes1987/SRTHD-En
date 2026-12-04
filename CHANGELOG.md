@@ -4,9 +4,28 @@ This changelog covers packaged translation previews and public tooling.
 Earlier work is recorded under the first packaged preview and the development
 history below.
 
-The current previews are **PS3 0.1.16-preview** (NPJB00514 / RPCS3) and
-**Vita 0.1.17-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
+The current previews are **PS3 0.1.17-preview** (NPJB00514 / RPCS3) and
+**Vita 0.1.18-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
 availability and playtest feedback. [Join the project Discord](https://discord.gg/DwR2jxj5b)
+
+## PS3 0.1.17-preview / Vita 0.1.18-vita-preview — 2026-12-03
+
+- Completed the English story, battle, and second persuasion passes.
+  The cumulative edits cover 242 narration, mission card, and ending
+  entries, 3,881 battle and persuasion entries, and 11 player prompts.
+  Verified all 1,340 persuasion lines across 53 blocks against both
+  platforms' narrower text box. All 4,979 battle quote rows fit a single
+  two-row page in the source audit.
+- Rewrapped the reported Gundam F91 persuasion quote, revised Getter
+  Poseidon's hit reaction to “Heh! Barely felt it!”, and removed the extra
+  carriage return from the Photon Engine pickup message.
+- Added the English **Select Weapon** banner to the shared PS3 and Vita UI
+  tools. Changed **Remote Weapon +**, its effect text, and the pickup message
+  to **Ranged**. Shortened the cramped **Terrain** label to **Terr**.
+- Verified 6,898 PS3 translation rows and 6,711 Vita text occurrences.
+  The Vita check verified 291 relocated strings and 26 runtime hooks.
+  Both ZIPs passed package checks, and both local emulator installs matched
+  the new manifests. The dialogue and UI changes still need in-game testing.
 
 ## PS3 0.1.16-preview / Vita 0.1.17-vita-preview — 2026-12-03
 

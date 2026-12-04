@@ -9,13 +9,12 @@ and share feedback on [Discord](https://discord.gg/DwR2jxj5b).
 
 | Platform | Current preview | Playtest package |
 |---|---|---|
-| PS3 — NPJB00514 | **0.1.16-preview** | Windows RPCS3 patcher (`SRWT1-HD-English-0.1.16-preview.zip`) |
-| Vita — PCSG00260 | **0.1.17-vita-preview** | rePatch overlay (`SRW-HD-Vita-PCSG00260-English-0.1.17-vita-preview-rePatch.zip`) |
+| PS3 — NPJB00514 | **0.1.17-preview** | Windows RPCS3 patcher (`SRWT1-HD-English-0.1.17-preview.zip`) |
+| Vita — PCSG00260 | **0.1.18-vita-preview** | rePatch overlay (`SRW-HD-Vita-PCSG00260-English-0.1.18-vita-preview-rePatch.zip`) |
 
-The Vita build has automated text, spacing, paging, archive, and packaging
-checks. The current Vita layout and dialogue fixes still need in-game
-confirmation. The Vita package uses the rePatch layout for hardware testing,
-and hardware compatibility still needs verification.
+Both previews passed automated text and package checks. The installed files
+matched their manifests on RPCS3 and Vita3K. The revised scenes still need
+an in-game pass, and the Vita rePatch package is pending hardware testing.
 
 ![Current PS3 English title screen with the faithful menu artwork and Continue highlighted](docs/screenshots/title-screen.png)
 
@@ -31,7 +30,7 @@ battle dialogue, menus, descriptions, and unit information. It also includes:
 - A Windows patcher with file checks, backups, upgrades, and restoration.
 
 The Vita port reuses the translation and artwork, with **6,711 translated string
-occurrences**, including 244 relocated to fit the English text. It adds:
+occurrences**, including 291 relocated to fit the English text. It adds:
 
 - Native ARM spacing hooks matching the PS3's 95 measured ASCII glyphs, including tighter `k` and `s`.
 - Two-page attack/counter dialogue support and native fast-forward timing.
@@ -47,18 +46,20 @@ label. The number is baked from the build version.
 
 ### December 3, 2026 playtest update
 
-The English editing pass has reached the endings. This preview includes
-**235 revised story rows** across the opening narration, mission cards,
-and both endings. It also includes **1,801 revised battle and persuasion
-lines** out of 4,979 battle quote rows. Unit dialogue review is ongoing.
+The story and unit dialogue review is complete. The previews include
+**4,134 revised entries** across opening narration, mission cards, endings,
+battle dialogue, and player prompts. The second persuasion pass checked
+**1,340 lines across 53 unit blocks** against the narrower dialogue box.
+All **4,979 battle quote rows** fit on a single two-row page in the text audit.
 
-The edits make the lines easier to read in English while retaining each
-unit's voice, established attack names, and recurring jokes. All newly
-edited battle and persuasion lines fit on one page.
+The attack selection menu now shows **Select Weapon** in English. The
+upgrade item, its description, and its pickup message use **Ranged** to match
+the weapon category. The **Photon Engine** pickup no longer includes a stray
+character, and Getter Poseidon's reaction now reads **“Heh! Barely felt it!”**
 
-Unacquired entries in **Upgrade Item** use three dashes that fit inside
-the list. Nu Gundam's battle line now reads **“This Nu Gundam isn't just
-for show!”**
+Earlier December 3 fixes keep the three-dash placeholder inside the
+**Upgrade Item** list and restore the Nu Gundam line **“This Nu Gundam isn't
+just for show!”**
 
 ### December 2, 2026 playtest update
 
@@ -153,7 +154,9 @@ Use the **Vita rePatch ZIP** for this platform. It contains a standard
 
 For the dialogue pass, compare the opening and ending narration, mission
 cards, and unit lines during attacks and persuasion. Please flag anything
-that sounds stiff, changes the meaning, or cuts off on screen.
+that sounds stiff, changes the meaning, or cuts off on screen. Check the
+**Select Weapon** banner, **Ranged Weapon +** item, **Photon Engine** pickup,
+Getter Poseidon’s hit reaction, and the reported Gundam F91 persuasion line.
 
 Please also check the enemy reinforcement notice and Hyaku Shiki's persuasion
 success and failure dialogue. Activate Focus, Flash, or another persistent
