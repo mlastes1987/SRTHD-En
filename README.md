@@ -9,8 +9,8 @@ and share feedback on [Discord](https://discord.gg/DwR2jxj5b).
 
 | Platform | Current preview | Playtest package |
 |---|---|---|
-| PS3 — NPJB00514 | **0.1.17-preview** | Windows RPCS3 patcher (`SRWT1-HD-English-0.1.17-preview.zip`) |
-| Vita — PCSG00260 | **0.1.18-vita-preview** | rePatch overlay (`SRW-HD-Vita-PCSG00260-English-0.1.18-vita-preview-rePatch.zip`) |
+| PS3 — NPJB00514 | **0.1.19-preview** | Windows RPCS3 patcher (`SRWT1-HD-English-0.1.19-preview.zip`) |
+| Vita — PCSG00260 | **0.1.20-vita-preview** | rePatch overlay (`SRW-HD-Vita-PCSG00260-English-0.1.20-vita-preview-rePatch.zip`) |
 
 Both previews passed automated text and package checks. The installed files
 matched their manifests on RPCS3 and Vita3K. The revised scenes still need
@@ -43,6 +43,17 @@ occurrences**, including 291 relocated to fit the English text. It adds:
 
 Both title screens include a small, inset two-line `pk87` / `eng vNUMBER`
 label. The number is baked from the build version.
+
+### December 4, 2026 playtest update
+
+The stage-clear save prompt and **Part 2** unlock messages use one line
+per native text row. Team assembly now shows **Select Team Members** and
+the prompt reads “Choose your team members.”
+
+The previews use **Zeta Gundam**, **Waverider Crash**, and **Pikadron**.
+The intermission progress line is shorter to fit larger episode and turn
+counts, for example **Ep.10 <150 turns>**. The updated screens still need
+an in-game check.
 
 ### December 3, 2026 playtest update
 
@@ -151,6 +162,10 @@ Use the **Vita rePatch ZIP** for this platform. It contains a standard
 
 - **Vita hardware:** follow the [Vita playtest guide](docs/VITA_INSTALL.md) to place the overlay under `ux0:rePatch/PCSG00260` with a working rePatch plugin.
 - **Vita3K:** back up the two original files, then copy the contents of `rePatch/PCSG00260` into the installed `ux0/app/PCSG00260` folder. The guide also covers optional checked installation with Python.
+
+For the latest fixes, check the save prompt after clearing Part 1, the
+Part 2 unlock notice, the team assembly prompt and banner, and the
+intermission progress line with a three-digit turn count.
 
 For the dialogue pass, compare the opening and ending narration, mission
 cards, and unit lines during attacks and persuasion. Please flag anything

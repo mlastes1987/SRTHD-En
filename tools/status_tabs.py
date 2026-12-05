@@ -70,6 +70,7 @@ def command_labels(font_path):
         ((280, 384, 512, 448), "Enemy Roster", (251, 132, 132, 255)),
         ((0, 512, 512, 576), "Select Weapon", None),
         ((0, 704, 336, 768), "Withdraw Unit", None),
+        ((0, 768, 512, 832), "Select Team Members", None),
         (UNIT_LIST_BOX, "Unit List", None),
     )
     for box, text, glow in labels:

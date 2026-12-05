@@ -394,7 +394,7 @@ patcher's Restore originals function. Do not use it for normal releases.
 With maintained translation inputs and approved archives present:
 
 ```powershell
-& $py tools/release_patch.py --version 0.1.17-preview
+& $py tools/release_patch.py --version 0.1.19-preview
 ```
 
 Use a new version label for each build. Defaults are
@@ -403,7 +403,7 @@ Use the latest approved UI archive containing the team-selection banners.
 For example, with the maintainer’s selection-banner archive:
 
 ```powershell
-& $py tools/release_patch.py --version 0.1.17-preview --ui-archive build/KDATAPS3.selection_banners.CPK --unit-archive build/PIECE1STPS3.translated.CPK
+& $py tools/release_patch.py --version 0.1.19-preview --ui-archive build/KDATAPS3.selection_banners.CPK --unit-archive build/PIECE1STPS3.translated.CPK
 ```
 
 Options include `--original GAME_ROOT`, `--output DIRECTORY`, `--ui-archive`
@@ -420,8 +420,8 @@ inspect the error before retrying; a partly prepared version folder may remain.
 Explicit integration tests, using an existing release folder:
 
 ```powershell
-& $py tools/test_release.py release/SRWT1-HD-English-0.1.17-preview
-& $py tools/test_release_decrypt.py release/SRWT1-HD-English-0.1.17-preview "D:\Emulators\RPCS3\rpcs3.exe"
+& $py tools/test_release.py release/SRWT1-HD-English-0.1.19-preview
+& $py tools/test_release_decrypt.py release/SRWT1-HD-English-0.1.19-preview "D:\Emulators\RPCS3\rpcs3.exe"
 ```
 
 The first script checks actual C# install/restore behavior on temporary copies,
@@ -445,7 +445,7 @@ SELF** action; these tools do not supply game files or keys.
 & $py -m unittest discover -s tools -p 'test_vita*.py' -v
 & $py tools/vita_build.py --game local/vita/original --self local/vita/eboot.original.self
 & $py tools/vita_verify.py --source local/vita/eboot.original.self
-& $py tools/vita_release.py --version 0.1.18-vita-preview
+& $py tools/vita_release.py --version 0.1.20-vita-preview
 ```
 
 Provide an ARM-capable clang with ld.lld and llvm-objcopy on PATH or beside
@@ -580,7 +580,7 @@ the original GCM G8B8 font entry at `work/tabata/00000.bin`; pass `--font`
 to use a different path. No font or game texture is included in the repo.
 
 ```powershell
-python tools/title_version.py --platform ps3 --version 0.1.17-preview --archive build/KDATAPS3.translated.CPK --background-archive local/ps3/NPJB00514/USRDIR/DATA/KURODATA/KDATAPS3.CPK --output build/KDATAPS3.versioned.CPK
+python tools/title_version.py --platform ps3 --version 0.1.19-preview --archive build/KDATAPS3.translated.CPK --background-archive local/ps3/NPJB00514/USRDIR/DATA/KURODATA/KDATAPS3.CPK --output build/KDATAPS3.versioned.CPK
 ```
 
 Use a clean original `--background-archive` for repeat builds so an older

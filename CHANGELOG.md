@@ -4,9 +4,27 @@ This changelog covers packaged translation previews and public tooling.
 Earlier work is recorded under the first packaged preview and the development
 history below.
 
-The current previews are **PS3 0.1.17-preview** (NPJB00514 / RPCS3) and
-**Vita 0.1.18-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
+The current previews are **PS3 0.1.19-preview** (NPJB00514 / RPCS3) and
+**Vita 0.1.20-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
 availability and playtest feedback. [Join the project Discord](https://discord.gg/DwR2jxj5b)
+
+## PS3 0.1.19-preview / Vita 0.1.20-vita-preview — 2026-12-04
+
+- Added the English **Select Team Members** banner to the team assembly
+  screen and put “Choose your team members.” on one line.
+- Standardized **Zeta Gundam** and **Pikadron** across unit labels, dialogue,
+  and mission text. Renamed **Wave Rider Assault** to **Waverider Crash**.
+- Shortened the intermission progress format to fit longer counts.
+  The reported Episode 10 example now reads **Ep.10 <150 turns>**.
+- Both packages passed headless checks, and the local RPCS3 and Vita3K
+  installs matched their manifests. In-game alignment still needs checking.
+
+## PS3 0.1.18-preview / Vita 0.1.19-vita-preview — 2026-12-04
+
+- Fit the stage-clear save confirmation onto two native rows.
+- Removed the extra line breaks from the Part 2 unlock notice and related
+  save, cancellation, and bonus messages. Verified all 22 updated strings
+  in the PS3 and Vita builds.
 
 ## PS3 0.1.17-preview / Vita 0.1.18-vita-preview — 2026-12-03
 
