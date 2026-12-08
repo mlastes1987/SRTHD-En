@@ -31,7 +31,7 @@
   },
   "0x122dd0": {
     "japanese": "ユニット離脱",
-    "english": "Unit Leaves",
+    "english": "Remove Unit",
     "reason": "PS3 neighboring literal sequence; score 14"
   },
   "0x122de4": {
@@ -166,7 +166,7 @@
   },
   "0x12bb1c": {
     "japanese": "ユニット離脱",
-    "english": "Unit leaves",
+    "english": "Remove Unit",
     "reason": "PS3 neighboring literal sequence; score 14"
   },
   "0x12bb50": {

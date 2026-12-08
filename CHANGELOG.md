@@ -4,9 +4,17 @@ This changelog covers packaged translation previews and public tooling.
 Earlier work is recorded under the first packaged preview and the development
 history below.
 
-The current previews are **PS3 0.1.19-preview** (NPJB00514 / RPCS3) and
-**Vita 0.1.20-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
+The current previews are **PS3 0.1.20-preview** (NPJB00514 / RPCS3) and
+**Vita 0.1.21-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
 availability and playtest feedback. [Join the project Discord](https://discord.gg/DwR2jxj5b)
+
+## PS3 0.1.20-preview / Vita 0.1.21-vita-preview — 2026-12-07
+
+- Renamed **Solid Weapon +** to **Shell Weapon +** in the upgrade item list
+  and pickup message.
+- Renamed the intermission option **Unit leaves** to **Remove Unit**.
+- Checked text widths on both platforms and verified the local RPCS3 and
+  Vita3K installs against their package manifests.
 
 ## PS3 0.1.19-preview / Vita 0.1.20-vita-preview — 2026-12-04
 
