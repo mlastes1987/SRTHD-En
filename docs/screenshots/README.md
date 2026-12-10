@@ -1,16 +1,9 @@
 # Screenshot provenance
 
-These unaltered PNGs were selected from existing RPCS3 captures. Images with
-known clipped dialogue, untranslated labels, or overlapping selectors were
-excluded from the public showcase.
-
-| Repository file | Original RPCS3 filename | What it shows |
+| Repository file | Original filename | What it shows |
 |---|---|---|
-| `title-screen.png` | `NPJB00514_screenshot_2026_11_04_19_16_18.png` | Latest title-screen capture; English logo and faithful menu graphics, Continue highlighted |
-| `prelude.png` | `NPJB00514_screenshot_2026_11_04_19_16_33.png` | Translated prelude narration |
-| `episode-briefing.png` | `NPJB00514_screenshot_2026_10_28_20_41_01.png` | Earlier clean Episode 1 title and mission briefing capture |
+| `title-screen.png` | `NPJB00514_screenshot_2026_11_04_19_16_18.png` | PS3 / RPCS3 title screen with the English logo and Continue highlighted |
+| `prelude.png` | `2026-12-09-222119.png` | English prelude narration as Gilgilgan takes control of the Super Robots |
+| `episode-briefing.png` | `2026-12-09-222135.png` | Episode 1, “Sortie! Super Robot,” and its English mission briefing |
 
-The earlier episode screenshot illustrates the translated title/briefing. It
-is not presented as evidence that the latest battle-paging changes have been
-tested. No missing text has been painted in, and no screen text was edited
-for these screenshots.
+The PNGs are unaltered captures.

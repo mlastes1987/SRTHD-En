@@ -140,20 +140,18 @@ Earlier previews also improved the spacing for **Evade** and **Recover**,
 translated the terrain next to **MAP**, and fixed the Upgrade Item
 placeholder and team selection prompt.
 
-## Screenshots
+## In-game screenshots
 
-### Translated prelude
+### Prelude
 
-![English prelude narration over Gilgilgan and the super robots](docs/screenshots/prelude.png)
+![English prelude narration as Gilgilgan takes control of the Super Robots](docs/screenshots/prelude.png)
 
-### Episode title and mission briefing
+### Episode 1 — Sortie! Super Robot
 
-![Episode 1 title card and English mission briefing](docs/screenshots/episode-briefing.png)
+![English mission briefing to capture the enemy towers, rescue allies, and seize enemy HQ](docs/screenshots/episode-briefing.png)
 
-All screenshots shown here are **PS3 / RPCS3 captures**. The title image is the
-latest approved title-menu capture from November 4, 2026, showing the faithful
-English selections. [Capture details](docs/screenshots/README.md) record their
-dates. Vita screenshots will be added after clean in-game captures are verified.
+The prelude and briefing screenshots were added on December 9, 2026.
+[Capture details](docs/screenshots/README.md)
 
 ## Install and report issues
 
