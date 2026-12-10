@@ -1,20 +1,20 @@
 # Super Robot Wars HD — English Translation
 
-An English fan translation of **Super Robot Taisen HD / Super Robot Wars HD**,
-with playtest builds for **PS3 / RPCS3 (NPJB00514)** and **Vita / Vita3K
-(PCSG00260)**.
+An English fan translation of **Super Robot Taisen HD / Super Robot Wars HD**
+for **PS3 / RPCS3 (NPJB00514)** and **Vita / Vita3K (PCSG00260)**.
 
-**Playtesting is open on both platforms.** Ask about build availability
-and share feedback on [Discord](https://discord.gg/DwR2jxj5b).
+[Download the first public release, 0.89](https://github.com/mlastes1987/SRTHD-En/releases/tag/v0.89).
+**scoutsception** playtested the Vita translation and reported dialogue, menu,
+and layout issues throughout development.
 
-| Platform | Current preview | Playtest package |
+| Platform | Version | Package |
 |---|---|---|
-| PS3 — NPJB00514 | **0.1.20-preview** | Windows RPCS3 patcher (`SRWT1-HD-English-0.1.20-preview.zip`) |
-| Vita — PCSG00260 | **0.1.21-vita-preview** | rePatch overlay (`SRW-HD-Vita-PCSG00260-English-0.1.21-vita-preview-rePatch.zip`) |
+| PS3 — NPJB00514 | **0.89** | Windows RPCS3 patcher (`SRWT1-HD-English-0.89.zip`) |
+| Vita — PCSG00260 | **0.89** | Python patcher that generates a rePatch overlay (`SRW-HD-Vita-PCSG00260-English-0.89-rePatch-Patcher.zip`) |
 
-Both previews passed automated text and package checks. The installed files
-matched their manifests on RPCS3 and Vita3K. The revised scenes still need
-an in-game pass, and the Vita rePatch package is pending hardware testing.
+Both packages passed automated text and patch checks. Vita received extensive
+playtesting. PS3 still needs broader in-game testing, and Vita hardware
+compatibility remains unverified.
 
 ![Current PS3 English title screen with the faithful menu artwork and Continue highlighted](docs/screenshots/title-screen.png)
 
@@ -43,6 +43,13 @@ occurrences**, including 291 relocated to fit the English text. It adds:
 
 Both title screens include a small, inset two-line `pk87` / `eng vNUMBER`
 label. The number is baked from the build version.
+
+### Version 0.89
+
+The release standardizes **New Super Alloy Z**, revises Zeong's line about
+mistakes made in youth, and corrects the order of arguments in six battle-log
+messages. Vita now has English **Upload**, **Download**, **Destroyed Units**,
+and **Spirit Command Target** banners.
 
 ### December 7, 2026 playtest update
 
@@ -148,12 +155,12 @@ latest approved title-menu capture from November 4, 2026, showing the faithful
 English selections. [Capture details](docs/screenshots/README.md) record their
 dates. Vita screenshots will be added after clean in-game captures are verified.
 
-## Join the test
+## Install and report issues
 
 ### PS3 / RPCS3
 
 1. Install your own Japanese **NPJB00514** game and confirm it boots in RPCS3.
-2. Get the PS3 test build through [Discord](https://discord.gg/DwR2jxj5b).
+2. Download the PS3 installer ZIP from [GitHub Releases](https://github.com/mlastes1987/SRTHD-En/releases/tag/v0.89).
 3. Close RPCS3, extract the complete patcher package, and run **SRW English Patcher.exe**.
 4. Select RPCS3 and the installed game folder, then install the English patch.
 
@@ -162,8 +169,10 @@ need Python. See the [PS3 installation guide](docs/TOOLS.md#player-installation)
 
 ### Vita / PCSG00260
 
-Use the **Vita rePatch ZIP** for this platform. It contains a standard
-`rePatch/PCSG00260` tree, installation instructions, and checksums.
+Download the **Vita rePatch Patcher ZIP** from [GitHub Releases](https://github.com/mlastes1987/SRTHD-En/releases/tag/v0.89).
+Use Python 3.10+ and your own original game files, including a decrypted SELF
+exported from Vita3K, to generate the `rePatch/PCSG00260` overlay.
+The Vita guide covers both creating and installing the overlay.
 
 - **Vita hardware:** follow the [Vita playtest guide](docs/VITA_INSTALL.md) to place the overlay under `ux0:rePatch/PCSG00260` with a working rePatch plugin.
 - **Vita3K:** back up the two original files, then copy the contents of `rePatch/PCSG00260` into the installed `ux0/app/PCSG00260` folder. The guide also covers optional checked installation with Python.
@@ -223,8 +232,8 @@ or [PS3 release pipeline](docs/PATCHING_PIPELINE.md). The
 
 Supported development targets are Japanese **PS3 NPJB00514** and **Vita
 PCSG00260 v1.00**. Other regions and revisions have not been verified. The
-PS3 installer is an unsigned Windows preview; the Vita rePatch ZIP is an
-experimental playtest package.
+PS3 installer is an unsigned Windows application. The Vita package generates
+a rePatch overlay from a matching copy of the game.
 
 Project code is distributed under the existing [MIT license](LICENSE). Game
 artwork and screenshots belong to their respective rights holders and are not

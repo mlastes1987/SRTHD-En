@@ -6,9 +6,7 @@ No original game files, keys, emulator, or complete translated binaries ship.
 import argparse
 import hashlib
 import json
-import os
 from pathlib import Path
-from project_paths import ORIGINAL
 import shutil
 import struct
 import subprocess
@@ -79,61 +77,66 @@ def apply(source, patch):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--version',required=True)
-    ap.add_argument('--original',type=Path,default=ORIGINAL)
+    ap.add_argument('--channel',choices=('preview','public'),default='preview')
+    ap.add_argument('--original',type=Path,default=Path('C:/NPJB00514'))
     ap.add_argument('--output',type=Path,default=ROOT/'release')
-    ap.add_argument('--ui-archive',type=Path,default=ROOT/'build/KDATAPS3.translated.CPK')
-    ap.add_argument('--unit-archive',type=Path,default=ROOT/'build/PIECE1STPS3.translated.CPK')
-    from title_version import FONT, number
+    ap.add_argument('--ui-archive',type=Path,default=ROOT/'build/KDATAPS3.level_up.CPK')
+    ap.add_argument('--unit-archive',type=Path,default=ROOT/'build/PIECE_recomp.CPK')
+    from title_version import FONT
     ap.add_argument('--label-font',type=Path,default=FONT)
     args = ap.parse_args()
     import re
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,60}',args.version):
         ap.error('Version must be a simple filename-safe label.')
+    from title_version import number
     number(args.version)
     import sys
-    build_env = dict(os.environ, SRW_ORIGINAL_DIR=str(args.original.resolve()))
     for command in (
             [str(ROOT/'tools/build.py'),'--proportional'],
             ['-m','unittest','discover','-s','tools','-p','test_battle_pages.py'],
             ['-m','unittest','discover','-s','tools','-p','test_text_import.py'],
             [str(ROOT/'tools/verify_build.py')]):
-        subprocess.run([sys.executable]+command,check=True,cwd=ROOT,env=build_env)
+        subprocess.run([sys.executable]+command,check=True,cwd=ROOT)
     from title_version import archive as stamp_title
     from cpk import Cpk, crilayla_decompress
     from gcm_texture import decode, encode
     from status_tabs import command_labels, reletter, report_and_level, spirit_panel_labels, upgrade_labels
     from unit_list_banner import patch as unit_list_banner
-
-    def texture_payload(archive, file_id):
-        row = next(r for r in archive.files if int(r['FileName'].split('.')[0]) == file_id)
-        raw = archive.payload(row)
-        return crilayla_decompress(raw) if raw.startswith(b'CRILAYLA') else raw
-
-    original_ui = args.original/'USRDIR/DATA/KURODATA/KDATAPS3.CPK'
-    original_archive = Cpk(str(original_ui))
-    translated_archive = Cpk(str(args.ui_archive))
-    tabs = texture_payload(original_archive, 134)
-    notifications = texture_payload(translated_archive, 138)
-    menus = texture_payload(translated_archive, 133)
-    spirit = texture_payload(translated_archive, 127)
-    spirit_atlas = decode(spirit)
-    for box, label in spirit_panel_labels(args.label_font):
-        spirit_atlas.paste(label, box)
-    menu_atlas = decode(menus)
+    original_ui=args.original/'USRDIR/DATA/KURODATA/KDATAPS3.CPK'
+    archive=Cpk(str(original_ui))
+    row=next(r for r in archive.files if int(r['FileName'].split('.')[0])==134)
+    tabs=archive.payload(row)
+    if tabs.startswith(b'CRILAYLA'):tabs=crilayla_decompress(tabs)
+    tabs=encode(tabs,reletter(decode(tabs),args.label_font))
+    ui=Cpk(str(args.ui_archive))
+    row=next(r for r in ui.files if int(r['FileName'].split('.')[0])==133)
+    menus=ui.payload(row)
+    if menus.startswith(b'CRILAYLA'):menus=crilayla_decompress(menus)
+    menu_atlas=decode(menus)
     for box, label in upgrade_labels(args.label_font):
-        menu_atlas.paste(label, box)
+        menu_atlas.paste(label,box)
     for box, label in command_labels(args.label_font):
-        menu_atlas.paste(label, box)
-    extra = {
-        53: unit_list_banner(texture_payload(translated_archive, 53)),
-        127: encode(spirit, spirit_atlas),
-        133: encode(menus, menu_atlas),
-        134: encode(tabs, reletter(decode(tabs), args.label_font)),
-        138: encode(notifications, report_and_level(decode(notifications), args.label_font)),
-    }
+        menu_atlas.paste(label,box)
+    menus=encode(menus,menu_atlas)
+    row=next(r for r in ui.files if int(r['FileName'].split('.')[0])==138)
+    notifications=ui.payload(row)
+    if notifications.startswith(b'CRILAYLA'):
+        notifications=crilayla_decompress(notifications)
+    notifications=encode(notifications,report_and_level(decode(notifications),args.label_font))
+    row=next(r for r in ui.files if int(r['FileName'].split('.')[0])==53)
+    unit_list=ui.payload(row)
+    if unit_list.startswith(b'CRILAYLA'):unit_list=crilayla_decompress(unit_list)
+    unit_list=unit_list_banner(unit_list)
+    row=next(r for r in ui.files if int(r['FileName'].split('.')[0])==127)
+    spirit=ui.payload(row)
+    if spirit.startswith(b'CRILAYLA'):spirit=crilayla_decompress(spirit)
+    spirit_atlas=decode(spirit)
+    for box, label in spirit_panel_labels(args.label_font):
+        spirit_atlas.paste(label,box)
+    spirit=encode(spirit,spirit_atlas)
     stamped_ui=ROOT/'build/KDATAPS3.title-version.CPK'
     title_label=stamp_title(args.ui_archive,stamped_ui,'ps3',args.version,args.label_font,
-                           original_ui,extra=extra)
+                           original_ui,extra={53:unit_list,127:spirit,133:menus,134:tabs,138:notifications})
     folder = args.output/f'SRWT1-HD-English-{args.version}'
     if folder.exists():
         ap.error('Release folder exists; use a new version or output folder.')
@@ -157,7 +160,7 @@ def main():
         files.append(item)
         print(f'{rel}: {len(translated):,} target bytes -> {len(patch):,} patch bytes')
     manifest = dict(format=1,title_id='NPJB00514',name='Super Robot Wars HD English',
-                    version=args.version,channel='preview',files=files)
+                    version=args.version,channel=args.channel,files=files)
     manifest['title_label']=title_label
     (folder/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
     shutil.copy2(ROOT/'installer/README.txt',folder/'README.txt')

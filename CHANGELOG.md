@@ -4,9 +4,23 @@ This changelog covers packaged translation previews and public tooling.
 Earlier work is recorded under the first packaged preview and the development
 history below.
 
-The current previews are **PS3 0.1.20-preview** (NPJB00514 / RPCS3) and
-**Vita 0.1.21-vita-preview** (PCSG00260 / Vita3K). Check Discord for build
-availability and playtest feedback. [Join the project Discord](https://discord.gg/DwR2jxj5b)
+The first public release is **0.89** for **PS3 NPJB00514** and **Vita PCSG00260**.
+[Download the patches](https://github.com/mlastes1987/SRTHD-En/releases/tag/v0.89).
+
+## Version 0.89 — 2026-12-09
+
+- Standardized **New Super Alloy Z** in both Great Mazinger quotes and revised
+  Zeong's line about mistakes made in youth, based on reports from **scoutsception**.
+- Fixed the order of native format arguments in six battle-log messages.
+- Translated the Vita **Upload**, **Download**, **Destroyed Units**, and
+  **Spirit Command Target** banners. Centered both network headings and hid
+  the borrowed suffix on the Download banner.
+- Audited both builds for missing text, measured menu and battle-dialogue
+  widths, and inspected the packed UI atlases. More PS3 playtesting and
+  Vita hardware verification are pending.
+- Published the PS3 installer and the Vita rePatch generator as patch files
+  for use with a matching copy of the game. Both title screens read
+  `pk87` / `eng v0.89`.
 
 ## PS3 0.1.20-preview / Vita 0.1.21-vita-preview — 2026-12-07
 

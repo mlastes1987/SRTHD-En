@@ -79,6 +79,20 @@ def command_labels(font_path):
         yield box, glowing_label(text, size, font, metrics, **colors)
 
 
+def vita_remaining_labels(font_path):
+    """Fill the remaining Japanese heading tiles in the Vita menu atlas."""
+    font = load_font(font_path)
+    metrics = json.loads(METRICS.read_text())
+    for box, label in (
+        ((0, 0, 328, 64), "Upload"),
+        ((336, 0, 508, 64), "Download"),
+        ((0, 448, 512, 512), "Destroyed Units"),
+        ((0, 928, 512, 992), "Spirit Command Target"),
+    ):
+        size = box[2] - box[0], box[3] - box[1]
+        yield box, glowing_label(label, size, font, metrics)
+
+
 def spirit_panel_labels(font_path):
     """Letter the smaller status heading and the standalone command heading."""
     font = load_font(font_path)

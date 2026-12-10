@@ -5,7 +5,7 @@ Examples use PowerShell and run from the repository root. Replace example
 drive paths with your own paths.
 
 **Playing on PS3 / RPCS3?** Get the PS3 test build from
-[Discord](https://discord.gg/DwR2jxj5b), extract the complete ZIP, close RPCS3,
+[GitHub Releases](https://github.com/mlastes1987/SRTHD-En/releases/tag/v0.89), extract the complete ZIP, close RPCS3,
 and run **SRW English Patcher.exe**. See [Player installation](#player-installation).
 
 **Playing on Vita / Vita3K?** Use the separately named Vita rePatch ZIP and
@@ -37,7 +37,7 @@ maintainer's working translation or a complete build kit.
 ## Player installation
 
 1. Install your own Japanese **NPJB00514** game in RPCS3 and confirm it boots.
-2. Download the current preview from [Discord](https://discord.gg/DwR2jxj5b).
+2. Download the PS3 patcher from [GitHub Releases](https://github.com/mlastes1987/SRTHD-En/releases/tag/v0.89).
 3. Close RPCS3 and extract the complete ZIP. Keep the executable, manifest and
    `patches` folder together.
 4. Launch **SRW English Patcher.exe**. Browse to `rpcs3.exe` and the installed
@@ -56,7 +56,7 @@ Binaries** on your original EBOOT, then select the resulting `EBOOT.elf` in
 the patcher's optional field. The ELF must match the supported original;
 an already translated ELF is not a valid original source.
 
-The installer is currently a Windows preview. Python is not needed by players.
+The installer is an unsigned Windows application. Python is not needed by players.
 Other regions and revisions are not supported merely because their filenames
 look similar; the file hashes must match.
 
@@ -394,7 +394,7 @@ patcher's Restore originals function. Do not use it for normal releases.
 With maintained translation inputs and approved archives present:
 
 ```powershell
-& $py tools/release_patch.py --version 0.1.20-preview
+& $py tools/release_patch.py --version 0.89 --channel public
 ```
 
 Use a new version label for each build. Defaults are
@@ -403,7 +403,7 @@ Use the latest approved UI archive containing the team-selection banners.
 For example, with the maintainer’s selection-banner archive:
 
 ```powershell
-& $py tools/release_patch.py --version 0.1.20-preview --ui-archive build/KDATAPS3.selection_banners.CPK --unit-archive build/PIECE1STPS3.translated.CPK
+& $py tools/release_patch.py --version 0.89 --channel public --ui-archive build/KDATAPS3.selection_banners.CPK --unit-archive build/PIECE1STPS3.translated.CPK
 ```
 
 Options include `--original GAME_ROOT`, `--output DIRECTORY`, `--ui-archive`
@@ -420,8 +420,8 @@ inspect the error before retrying; a partly prepared version folder may remain.
 Explicit integration tests, using an existing release folder:
 
 ```powershell
-& $py tools/test_release.py release/SRWT1-HD-English-0.1.20-preview
-& $py tools/test_release_decrypt.py release/SRWT1-HD-English-0.1.20-preview "D:\Emulators\RPCS3\rpcs3.exe"
+& $py tools/test_release.py release/SRWT1-HD-English-0.89
+& $py tools/test_release_decrypt.py release/SRWT1-HD-English-0.89 "D:\Emulators\RPCS3\rpcs3.exe"
 ```
 
 The first script checks actual C# install/restore behavior on temporary copies,
@@ -445,7 +445,8 @@ SELF** action; these tools do not supply game files or keys.
 & $py -m unittest discover -s tools -p 'test_vita*.py' -v
 & $py tools/vita_build.py --game local/vita/original --self local/vita/eboot.original.self
 & $py tools/vita_verify.py --source local/vita/eboot.original.self
-& $py tools/vita_release.py --version 0.1.21-vita-preview
+& $py tools/vita_release.py --version 0.89
+& $py tools/vita_release_delta.py --game local/vita/original --self local/vita/eboot.original.self --repatch-zip release/SRW-HD-Vita-PCSG00260-English-0.89-rePatch.zip
 ```
 
 Provide an ARM-capable clang with ld.lld and llvm-objcopy on PATH or beside
@@ -580,7 +581,7 @@ the original GCM G8B8 font entry at `work/tabata/00000.bin`; pass `--font`
 to use a different path. No font or game texture is included in the repo.
 
 ```powershell
-python tools/title_version.py --platform ps3 --version 0.1.20-preview --archive build/KDATAPS3.translated.CPK --background-archive local/ps3/NPJB00514/USRDIR/DATA/KURODATA/KDATAPS3.CPK --output build/KDATAPS3.versioned.CPK
+python tools/title_version.py --platform ps3 --version 0.89 --archive build/KDATAPS3.translated.CPK --background-archive local/ps3/NPJB00514/USRDIR/DATA/KURODATA/KDATAPS3.CPK --output build/KDATAPS3.versioned.CPK
 ```
 
 Use a clean original `--background-archive` for repeat builds so an older

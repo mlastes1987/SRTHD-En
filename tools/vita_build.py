@@ -1,6 +1,6 @@
-"""Build the PCSG00260 English text/UI preview; never modifies an emulator install.
+"""Build the first PCSG00260 text/UI port; never modifies an emulator install.
 
-python tools/vita_build.py --game local/vita/original --self local/vita/eboot.original.self
+python tools/vita_build.py --game C:/PCSG00260 --self work/vita/eboot.original.self
 """
 import argparse
 import hashlib
@@ -11,9 +11,10 @@ from PIL import Image
 from cpk import Cpk, crilayla_decompress
 from vita_gxt import encode, decode, encode_region
 from vita_text import build
-from vita_ui import MENU_REGIONS,team_banner
+from vita_ui import MENU_REGIONS, network_banner, team_banner
 from title_version import current,texture,load_font,FONT,number
-from status_tabs import command_labels, reletter, report_and_level, roster_label, spirit_panel_labels, upgrade_labels
+from status_tabs import (command_labels, reletter, report_and_level, roster_label,
+                         spirit_panel_labels, upgrade_labels, vita_remaining_labels)
 from intermission import verify_rows
 from unit_list_banner import UNIT_LIST_BOX, patch as unit_list_banner
 from spirit_indicators import vita_overrides
@@ -81,6 +82,8 @@ def main():
                     packed=encode_region(packed,label,box,use_region_palette=True)
                 for box, label in command_labels(args.label_font):
                     packed=encode_region(packed,label,box,use_region_palette=box != UNIT_LIST_BOX)
+                for box, label in vita_remaining_labels(args.label_font):
+                    packed=encode_region(packed,label,box,use_region_palette=True)
                 replacements[fid]=packed
             elif fid==138 and not args.basic:
                 replacements[fid]=encode(raw,report_and_level(im,args.label_font))
@@ -112,6 +115,12 @@ def main():
         raw=archive.payload(row)
         if raw.startswith(b'CRILAYLA'):raw=crilayla_decompress(raw)
         replacements[53]=unit_list_banner(raw)
+        for file_id in (54, 55):
+            row = next(r for r in archive.files if int(r['FileName']) == file_id)
+            raw = archive.payload(row)
+            if raw.startswith(b'CRILAYLA'):
+                raw = crilayla_decompress(raw)
+            replacements[file_id] = network_banner(raw, file_id)
     output_archive=args.output/'KDataVITA.cpk'
     archive.rebuild(replacements,str(output_archive))
     built=Cpk(str(output_archive))

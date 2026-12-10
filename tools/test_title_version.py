@@ -8,6 +8,7 @@ class TitleTests(unittest.TestCase):
     def test_version_numbers_and_channels(self):
         self.assertEqual(number('0.1.3-vita-preview'),'0.1.3')
         self.assertEqual(number('1.2.0'),'1.2.0')
+        self.assertEqual(number('0.89'),'0.89')
         for value in ['../1.2.3','v1.2','test','1.2.3\n']:
             with self.assertRaises(ValueError):number(value)
 

@@ -23,8 +23,8 @@ def current(platform):return json.loads(VERSIONS.read_text())[platform]
 
 
 def number(version):
-    match=re.fullmatch(r'(\d+\.\d+\.\d+)(?:[-.][A-Za-z0-9.-]+)?',version)
-    if not match:raise ValueError('Version must begin with major.minor.patch')
+    match=re.fullmatch(r'(\d+\.\d+(?:\.\d+)?)(?:-[A-Za-z0-9][A-Za-z0-9.-]*)?',version)
+    if not match:raise ValueError('Version must use major.minor or major.minor.patch, with an optional channel suffix')
     return match[1]
 
 
@@ -111,7 +111,7 @@ def archive(source,output,platform,version,font_path=FONT,background=None,extra=
             raw=clean.payload(row)
             if raw.startswith(b'CRILAYLA'):raw=crilayla_decompress(raw)
             replacements[117],preview,report=texture(raw,platform,version,load_font(font_path))
-    if report is None:raise ValueError('Title background entry 117 missing')
+    if not replacements:raise ValueError('Title background entry 117 missing')
     Path(output).parent.mkdir(parents=True,exist_ok=True)
     source.rebuild(replacements,str(output));built=Cpk(str(output))
     rows={int(r['FileName'].split('.')[0]):r for r in source.files}

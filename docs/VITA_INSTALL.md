@@ -1,17 +1,24 @@
 # Vita playtest installation — PCSG00260
 
-Current Vita package: **0.1.21-vita-preview** for the Japanese **PCSG00260 v1.00**
-game. Builds and feedback are coordinated through
-[Discord](https://discord.gg/DwR2jxj5b).
+Version **0.89** supports the Japanese **PCSG00260 v1.00** game.
+Download `SRW-HD-Vita-PCSG00260-English-0.89-rePatch-Patcher.zip` and its SHA-256 checksum.
+[GitHub release](https://github.com/mlastes1987/SRTHD-En/releases/tag/v0.89)
 
-The filename is:
+## Generate the rePatch overlay
 
-```text
-SRW-HD-Vita-PCSG00260-English-0.1.21-vita-preview-rePatch.zip
+1. Extract the entire ZIP and install Python 3.10 or newer.
+2. Use an unmodified copy of your installed game folder. From the Vita3K
+   library, right-click the game and use **Decrypt SELF** to export the
+   original executable. Use the export as a separate input.
+3. Run the patcher from the extracted folder, with paths for your own files.
+
+```powershell
+python make_repatch.py --game "path to PCSG00260" --self "path to decrypted SELF" --output "path to new overlay folder"
 ```
 
-This is a Vita replacement-file ZIP. The PS3 preview uses a separate Windows
-patcher package named `SRWT1-HD-English-0.1.20-preview.zip`.
+The generator checks the source and output hashes and writes the overlay
+without modifying the game folder. Use the generated folder for the
+installation steps below.
 
 ## Package contents
 
